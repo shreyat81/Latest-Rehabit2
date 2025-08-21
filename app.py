@@ -231,13 +231,13 @@ def get_exercises(current_user):
         ds = [] if exercise_data is None else sorted(exercise_data['Label'].unique().tolist())
         descs = sorted(list(exercise_descriptions.keys()))
         merged = sorted(list({*exercises, *ds, *descs}))
-         return jsonify({
+        return jsonify({
             'exercises': merged,
             'dataset_exercises': ds,
             'description_exercises': descs
          }), 200
          
-     except Exception as e:
+    except Exception as e:
          return jsonify({'error': str(e)}), 500
 
 @app.route('/start_camera/<int:patient_id>/<exercise_name>', methods=['GET', 'POST'])
