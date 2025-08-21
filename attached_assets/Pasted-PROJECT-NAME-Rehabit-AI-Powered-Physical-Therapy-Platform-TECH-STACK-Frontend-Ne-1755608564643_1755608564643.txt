@@ -1,0 +1,78 @@
+PROJECT NAME  
+  “Rehabit – AI-Powered Physical-Therapy Platform”
+
+TECH STACK  
+  - Frontend: Next.js, React , TypeScript, Tailwind CSS, Radix UI  
+  - Backend: Python 3.10 Flask API (REST JSON), SQLAlchemy ORM with SQLite (dev)  
+  - Computer-Vision: MediaPipe, OpenCV for real-time pose detection  
+  - State mgmt & calls: React Context + Axios hitting Flask at http://localhost:5001  
+  - Build scripts: npm dev (frontend) and python app.py (backend)  
+
+DATA MODELS (SQLite)  
+  User (id, name, email, role[patient|doctor], password_hash, points, streak)  
+  ExerciseSession (id, patient_id, exercise_name, start, end, reps, accuracy_score)  
+  TherapyPlan (id, doctor_id, patient_id, title, description, target_exercises[])  
+  RewardHistory (id, patient_id, delta_points, reason, timestamp)
+
+API ENDPOINTS (must match)  
+  POST /api/auth/register   POST /api/auth/login  
+  GET /api/patient/dashboard/:id  
+  GET /get_exercises  
+  GET /start_camera/:patient_id/:exercise_name  
+  POST /pause_camera   GET /stop_camera  
+  GET /video_feed (MJPEG)  
+  POST /api/session/submit  
+  GET /api/session/feedback (streaming accuracy)  
+
+UI / ROUTES – WEB APP
+
+1. Root “/” (Landing)  
+   - Hero explaining AI-rehab, CTA buttons “Patient Portal” / “Doctor Portal”.
+
+2. Auth Pages “/login” & “/register” (shared for both roles).
+
+3. Patient Dashboard “/patient-dashboard”  
+   a. Overview panel – today’s plan, current points, streak flame icon.  
+   b. “Start Exercise” modal → list fetched from /get_exercises.
+	(For exercise model, I have the code that i will integrate with it)
+   c. Live Exercise Page “/exercise/[name]”  
+        – WebCam feed (MediaPipe drawing), accuracy meter, pause/resume button.  
+        – Side card with instructions & doctor notes.  
+   d. Progress Page “/progress”  
+        – Charts: weekly accuracy, completed sessions timeline.  
+   e. Rewards Page “/rewards”  
+        – Points balance, unlocked achievements grid, progress-bar to next badge.
+
+4. Doctor Dashboard “/doctor”  
+   a. Patients Table – name, progress %, last active. Row click → profile.  
+   b. Patient Profile “/doctor/[patientId]”  
+        – Tabs: Metrics, Session History, Messages.  
+   c. Plan Builder Modal – drag-drop exercises, set reps/sets, save via POST.  
+   d. Feedback Page “/doctor-feedback/[sessionId]”  
+        – Playback session video (use stored URL) & leave annotated comments.
+
+GLOBAL UI ELEMENTS  
+  - Top Nav: logo, role-switcher, notifications bell.  
+  - Toasts for success/error via Radix Toast.  
+  - Dark-mode toggle.  
+  - ProtectedRoute HOC: redirect unauthenticated users to /login.
+
+DASHBOARD CONNECTION LOGIC  
+  - Both dashboards consume the same REST API. Role is decoded from JWT stored in cookie.  
+  - When a doctor publishes/updates a TherapyPlan, the patient’s dashboard re-fetches plans via WebSocket “plan-updated” event for real-time sync.  
+  - Exercise sessions submit data to /api/session/submit; the backend stores metrics and emits “session-finished” socket event so doctors see live completion badges.
+
+REWARD / GAMIFICATION SYSTEM  
+  - Completing any session: +50 points × average accuracy (0–1).  
+  - Daily login streak: +10 points per consecutive day, resets at break.  
+  - Achievements unlocked at 1 K, 5 K, 10 K points ⇒ Bronze, Silver, Gold badges.  
+  - Rewards page shows confetti animation when crossing a badge threshold.  
+  - RewardHistory table records every delta; points & streak displayed in header for motivation.
+
+DELIVERABLES  
+  – Complete Next.js app under /client.  
+  – Flask backend under /server with routes above.  
+  – README with setup steps (npm install, pip install -r requirements.txt).  
+  – Example seed script creating one doctor and one patient.
+
+Build the project so it runs out-of-the-box on Replit.

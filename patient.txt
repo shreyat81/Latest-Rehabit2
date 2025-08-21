@@ -1,0 +1,6 @@
+Here are all patients with their IDs:
+
+2 — John Smith — patient@rehabit.com - patient@123
+3 — Emma Wilson — emma@rehabit.com - emma@123
+4 — Devansh — dev@rehab.com - dev@123
+5 — Ansh — ansh@rehabit.com - ansh@123

@@ -1,0 +1,31 @@
+modules = ["nodejs-20", "python-3.11"]
+[agent]
+expertMode = true
+
+[nix]
+channel = "stable-25_05"
+packages = ["glibcLocales", "libGL", "libGLU"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Backend"
+
+[[workflows.workflow]]
+name = "Backend"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd server && pip install flask flask-cors flask-socketio opencv-python mediapipe pandas numpy sqlalchemy flask-sqlalchemy pyjwt werkzeug python-socketio eventlet && python app.py"
+waitForPort = 8000
+
+[workflows.workflow.metadata]
+outputType = "console"

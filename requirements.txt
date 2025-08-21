@@ -1,0 +1,17 @@
+Flask==3.1.1
+Flask-Cors==4.0.0
+Flask-SocketIO==5.5.1
+Flask-SQLAlchemy==3.1.1
+Werkzeug==3.1.3
+
+python-socketio==5.13.0
+simple-websocket==1.0.0
+PyJWT==2.10.1
+
+# Media/compute stack pinned for Py3.10 + Windows
+mediapipe==0.10.21
+numpy==1.26.4
+opencv-python==4.11.0.86
+protobuf==4.25.3
+
+pandas==2.3.1
